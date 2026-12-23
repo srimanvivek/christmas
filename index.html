@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body class="state-intro">
+  <!-- Full-viewport interactive ASCII Christmas tree canvas -->
+  <canvas id="scene" aria-label="Interactive ASCII Christmas tree in a snowy night sky"></canvas>
+
+  <!-- Subtle cinema grain, vignette & golden transition flash -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div id="enter-flash" class="enter-flash" aria-hidden="true"></div>
+
+  <!-- Minimal Tech-Cinematic Intro Screen (unlocks audio on click) -->
+  <section id="intro" class="intro" aria-label="Welcome">
+    <div class="intro-frame" aria-hidden="true">
+      <span class="frame-line top"></span>
+      <span class="frame-line bottom"></span>
+      <span class="frame-corner tl"></span>
+      <span class="frame-corner tr"></span>
+      <span class="frame-corner bl"></span>
+      <span class="frame-corner br"></span>
+    </div>
+
+    <div class="intro-inner">
+      <div class="intro-eyebrow">
+        <span class="hairline"></span>
+        <span class="eyebrow-text" id="intro-kicker">DEC 25 · WINTER SIGNAL</span>
+        <span class="hairline"></span>
+      </div>
+
+      <h1 class="intro-title">
+        <span class="title-shimmer" id="intro-title">Merry Christmas</span>
+      </h1>
+
+      <p class="intro-copy">
+        A glowing night made of light, code, and snow.<br />
+        Step inside — move, click, and unwrap what waits for you.
+      </p>
+
+      <button id="btn-enter" class="btn-enter" type="button">
+        <span class="btn-enter-border" aria-hidden="true"></span>
+        <span class="btn-enter-sheen" aria-hidden="true"></span>
+        <span class="btn-enter-inner">
+          <span class="btn-star" aria-hidden="true">✦</span>
+          <span class="btn-label">Enter</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </span>
+      </button>
+
+      <p class="intro-note">
+        <span class="note-dot" aria-hidden="true"></span>
+        <span>Sound unlocks on enter</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Interactive Page Overlay -->
+  <div id="main-ui" class="main-ui hidden" aria-hidden="true">
+    <!-- Minimal floating HUD: ONLY Replay, Theme, Pause -->
+    <nav class="hud" aria-label="Scene controls">
+      <button id="btn-replay" type="button" title="Replay animation (R)">
+        <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Replay</span>
+      </button>
+      <button id="btn-theme" type="button" title="Cycle color theme (T)">
+        <span class="dot" id="theme-dot" aria-hidden="true"></span>
+        <span>Theme</span>
+        <span class="theme-sub" id="theme-label">Classic</span>
+      </button>
+      <button id="btn-pause" type="button" title="Pause or resume animation and music (Space)">
+        <svg id="icon-pause" viewBox="0 0 24 24" width="13.5" height="13.5" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+        <svg id="icon-play" class="hidden" viewBox="0 0 24 24" width="13.5" height="13.5" fill="currentColor" aria-hidden="true">
+          <polygon points="6,4 20,12 6,20" />
+        </svg>
+        <span id="pause-label">Pause</span>
+      </button>
+    </nav>
+
+    <!-- Interactive "Merry Christmas" reveal (hidden initially — unlocked when user interacts!) -->
+    <header id="greeting-reveal" class="greeting-reveal" aria-live="polite">
+      <div class="greeting-tech-line" aria-hidden="true">
+        <span class="rule-tech"></span>
+        <span class="spark-tech">✦</span>
+        <span class="rule-tech"></span>
+      </div>
+      <h2 id="greeting-text" class="greeting-text"></h2>
+    </header>
+
+    <!-- Interactive Wish & Prompt Dock (NO counters, pure tech-magic reveal) -->
+    <footer class="wish-dock">
+      <div id="wish-panel" class="wish-panel" aria-live="polite">
+        <span class="wish-corner tl" aria-hidden="true"></span>
+        <span class="wish-corner tr" aria-hidden="true"></span>
+        <span class="wish-corner bl" aria-hidden="true"></span>
+        <span class="wish-corner br" aria-hidden="true"></span>
+        <p id="wish-text" class="wish-text"></p>
+      </div>
+
+      <button id="btn-interact" class="interact-pill" type="button">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="interact-label">Touch the star to wake the sky</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Drop your own MP3 file next to index.html and name it "music.mp3" (or update src below) -->
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>
